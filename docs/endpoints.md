@@ -15,7 +15,7 @@ This is the specification of the two endpoints through which hazel-tracking give
 | `GET /api/v1/repositories` | every repository of the organisation with every fact of the detail tab and the overview's roll-up | from the last full gather while that gather is wholly successful and younger than 5 minutes; otherwise a full gather afresh |
 | `GET /api/v1/pull-requests` | every open pull request of the pull-requests tab | a gather of the open pull requests on every request |
 
-Both are served on port 35850 beside the page, on the development network alone, with plain HTTP and no login, as the page is. They answer `GET` alone; they write to no source, keep nothing on disk and send no CORS header, since their clients are programs and not pages of another origin. They carry exactly what the page shows, the token's expiry included, and nothing the page does not show, so no answer holds a token or any other secret. `/health` and `/admin/version` are unchanged and outside `/api/v1`.
+Both are served on port 35850 beside the page, on the development network alone, with plain HTTP and no login, as the page is. They answer `GET` alone; they write to no source, keep nothing on disk and send no CORS header, since their clients are programs and not pages of another origin. They carry exactly what the page shows, the token's expiry included, and nothing the page does not show, so no answer holds a token or any other secret. `/health` and `/admin/version` are outside `/api/v1` and are described in the [README](../README.md#endpoints).
 
 ## When the endpoints gather
 
@@ -58,7 +58,7 @@ A gathered value may itself be empty: `{"state": "gathered", "value": null}` (no
 
 ### Status codes
 
-Every answer the service can make is `200`, a partial gather's and a gather cut short by the wait included: what could not be gathered is stated in the answer, never by the code. `503` is answered only where the gather raised before it returned anything, with `{"error": "the gather failed", "kind": "<the kind of the error>"}` and never the error's message, which has not passed the redaction a problem's detail passes. A method other than `GET` is `405`.
+Every answer to a gather that returned is `200`, a partial gather's and a gather cut short by the wait included: what could not be gathered is stated in the answer, never by the code. `503` is answered only where the gather raised before it returned anything, with `{"error": "the gather failed", "kind": "<the kind of the error>"}` and never the error's message, which has not passed the redaction a problem's detail passes. A method other than `GET` is `405`.
 
 ## `GET /api/v1/repositories`
 
@@ -100,8 +100,8 @@ The overview's roll-up, derived as the overview derives it, with no gather of it
 |---|---|
 | `final_version` | a fact: the higher by version of the newest tag and the newest Release (R3) |
 | `failing_trunks` | a fact: the names of the trunks whose checks fail |
-| `pull_requests_waiting` | a fact: the open pull requests counted by each status that calls for the reader, `{ready_to_merge, conflicts, checks_failing, behind_base}`, zeros included; `not_gathered` where any open pull request's status was not gathered |
-| `waiting` | `true` where anything waits on the reader, as the overview rules it: a release ready to cut, a pending back-merge, a trunk whose checks fail, a pull request in a status that calls for the reader, an open issue, or any fact not gathered |
+| `pull_requests_waiting` | a fact: the open pull requests counted by each status that calls for the reader, `{ready_to_merge, conflicts, checks_failing, behind_base}`, zeros included; `not_gathered` where the repository's list of open pull requests, or any one's status, was not gathered |
+| `waiting` | `true` where anything waits on the reader, as [the overview](what-it-shows.md#the-overview) rules it: a release ready to cut, a pending back-merge, a trunk whose checks fail, a pull request in a status that calls for the reader, or an open issue; or where any of the facts that decide those was not gathered (`final_version`, `dev_release`, `failing_trunks`, `pull_requests_waiting`, `open_issues`, `readiness`, `back_merge_pending`) |
 
 A repository's `pull_requests` are every open pull request of the repository, as the detail tab lists them. The open pull requests of the pull-requests tab, into the integration trunk alone and without the back-merges, are those of `/api/v1/pull-requests`.
 

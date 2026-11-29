@@ -38,7 +38,7 @@ The deployment assumes the development network, plain HTTP and no login: any dev
 Port 35850, inside the container and outside it:
 
 - `GET /`: the page, with its three tabs. It is drawn at once and filled when its gathers return.
-- `GET /api/v1/repositories`: every repository with every fact of the detail tab and the overview's roll-up, as JSON, from the last full gather while it is wholly successful and younger than five minutes, otherwise gathered afresh.
+- `GET /api/v1/repositories`: every repository with every fact of the detail tab and the overview's roll-up, as JSON, from a full gather shared for a few minutes ([`docs/endpoints.md`](docs/endpoints.md#when-the-endpoints-gather)).
 - `GET /api/v1/pull-requests`: every open pull request of the pull-requests tab, as JSON, gathered on every request.
 
 The two under `/api/v1` give what the page shows to other programs, such as Luxprax; each answer says when it was gathered, and a fact that could not be gathered is marked as such rather than zeroed. [`docs/endpoints.md`](docs/endpoints.md) specifies them field by field.
