@@ -4,6 +4,24 @@ All notable changes to this project are recorded here.
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-11-29
+
+### Highlights
+
+This release adds two read-only JSON endpoints under `/api/v1` so other lab programs can read what the dashboard displays: `/api/v1/repositories` returns every repository with the detail tab's facts and the overview roll-up, answering from the last full gather when it is complete and under 300 seconds old and otherwise gathering afresh, while `/api/v1/pull-requests` returns the pull-requests tab's list and gathers on every request. Both are `GET` only with no login or CORS, mark each fact as gathered or not gathered rather than substituting zeros, carry `gathered_at` and `age_seconds` on every answer, and return 503 naming only the error kind when a gather fails; the field-by-field specification is in `docs/endpoints.md`. The README now links to the published documentation site, and a REUSE annotation for `CHANGELOG.md` fixes a failing licence check.
+
+### Features
+
+- JSON endpoints for other programs, under /api/v1 (#14)
+
+### Docs
+
+- The README's Documentation line, and no first release still to come (#13)
+
+### Maintenance
+
+- Annotate CHANGELOG.md, which the first release created without a header (#12)
+
 ## [v0.1.0] - 2026-10-03
 
 ### Highlights
