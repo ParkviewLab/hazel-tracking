@@ -6,15 +6,15 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 # hazel-tracking
 
-The ParkviewLab Engineering Dashboard: one page, served on the development network, showing the present state of every ParkviewLab repository in three tabs (an overview, the detail and the open pull requests), gathered from GitHub each time it is opened or refreshed and stored nowhere.
+The ParkviewLab Engineering Dashboard: one page, served on the development network, showing the present state of every ParkviewLab repository in three tabs (an overview, the detail and the open pull requests), gathered from GitHub each time it is opened or refreshed and stored nowhere; the same data is given to the lab's other programs as JSON, under `/api/v1`.
 
 Documentation: <https://parkviewlab.github.io/hazel-tracking/> (the newest release's documentation)
 
 ## Status
 
-Phase 1 is built: the page at `/` with its three tabs, gathered from GitHub alone for the repositories of the ParkviewLab organisation. Its releases are listed on the repository's [releases page](https://github.com/ParkviewLab/hazel-tracking/releases). The overview shows on one screen each repository's release state, its readiness to cut a release and what waits on the reader; the detail shows every fact for every repository in one table of ten columns; and the pull-requests tab lists every open pull request into the integration trunks, with its own Refresh and a Watch. The page gathers when it is opened and on Refresh, and by itself every 30 minutes while it is open, with retries after a gather that is not wholly successful ([`docs/what-it-shows.md`](docs/what-it-shows.md#when-the-page-gathers)). The lab's services, its development machines and BookStack are later phases ([`docs/in-flight_ideas.md`](docs/in-flight_ideas.md)).
+Phase 1 is built: the page at `/` with its three tabs, gathered from GitHub alone for the repositories of the ParkviewLab organisation. Its releases are listed on the repository's [releases page](https://github.com/ParkviewLab/hazel-tracking/releases). The overview shows on one screen each repository's release state, its readiness to cut a release and what waits on the reader; the detail shows every fact for every repository in one table of ten columns; and the pull-requests tab lists every open pull request into the integration trunks, with its own Refresh and a Watch. Beside the page, two endpoints under `/api/v1` give its data to other programs ([`docs/endpoints.md`](docs/endpoints.md)). The page gathers when it is opened and on Refresh, and by itself every 30 minutes while it is open, with retries after a gather that is not wholly successful ([`docs/what-it-shows.md`](docs/what-it-shows.md#when-the-page-gathers)). The lab's services, its development machines and BookStack are later phases ([`docs/in-flight_ideas.md`](docs/in-flight_ideas.md)).
 
-What the page shows is specified in [`docs/what-it-shows.md`](docs/what-it-shows.md), the repository's authority for it. How the software is put together, each fact's call to GitHub included, is [`docs/architecture.md`](docs/architecture.md); how it is deployed is [`docs/deployment.md`](docs/deployment.md). The record of decisions is [`docs/decisions.md`](docs/decisions.md), and the intent [`docs/northstar.md`](docs/northstar.md).
+What the page shows is specified in [`docs/what-it-shows.md`](docs/what-it-shows.md), the repository's authority for it, and the endpoints that give it to other programs in [`docs/endpoints.md`](docs/endpoints.md). How the software is put together, each fact's call to GitHub included, is [`docs/architecture.md`](docs/architecture.md); how it is deployed is [`docs/deployment.md`](docs/deployment.md). The record of decisions is [`docs/decisions.md`](docs/decisions.md), and the intent [`docs/northstar.md`](docs/northstar.md).
 
 ## Run
 
@@ -29,7 +29,7 @@ curl http://127.0.0.1:35850/health
 
 The six seconds hold on Docker Engine 25 and later, where the health check runs every 5 s during its start period. Then open `http://<host>:35850/`, where `<host>` is the Docker host as the development network reaches it. For Portainer, paste [`docker-compose.yml`](docker-compose.yml) into the stack's web editor and enter the same variables as the stack's environment variables. [`docs/deployment.md`](docs/deployment.md) covers both in full, with the token, the wait, a dev build and troubleshooting.
 
-The service reads GitHub with one token; its kind, what it can read and its expiry are in [`docs/deployment.md`](docs/deployment.md#the-token). The service stores nothing, so the stack has no volume.
+The service reads GitHub with one token; its kind, what it can read and its expiry are in [`docs/deployment.md`](docs/deployment.md#the-token). The service stores nothing on disk, so the stack has no volume.
 
 The deployment assumes the development network, plain HTTP and no login: any device on the network can open the page, and it is not for the public internet. The page never shows the token or any other secret.
 
@@ -37,7 +37,11 @@ The deployment assumes the development network, plain HTTP and no login: any dev
 
 Port 35850, inside the container and outside it:
 
-- `GET /`: the page, with its three tabs. It is drawn at once and filled when its gathers return; it has no API of its own.
+- `GET /`: the page, with its three tabs. It is drawn at once and filled when its gathers return.
+- `GET /api/v1/repositories`: every repository with every fact of the detail tab and the overview's roll-up, as JSON, from the last full gather while it is wholly successful and younger than five minutes, otherwise gathered afresh.
+- `GET /api/v1/pull-requests`: every open pull request of the pull-requests tab, as JSON, gathered on every request.
+
+The two under `/api/v1` give what the page shows to other programs, such as Luxprax; each answer says when it was gathered, and a fact that could not be gathered is marked as such rather than zeroed. [`docs/endpoints.md`](docs/endpoints.md) specifies them field by field.
 - `GET /health`: `{ok, version, uptime_seconds}`, which the image's health check requests.
 - `GET /admin/version`: `{name, version, host, port, github_org, github_api_url, wait_seconds, time_zone}`, the name, the version and every setting below except the token.
 

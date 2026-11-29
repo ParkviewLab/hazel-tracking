@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 # hazel-tracking: what the page shows
 
-This is the specification of the page hazel-tracking serves, and the repository's authority for what it shows: an unintended disagreement between it and the code is a defect in the code, and a change to what the page shows amends this document in the same pull request. The rulings behind it, with their dates and reasons, are in [`decisions.md`](decisions.md), and the intent it serves is in [`northstar.md`](northstar.md). The readings R1 to R11, and R14 to R23 added on 2026-10-03 when the page and the gathering were built, settle what the rulings leave open; each is labelled where it applies. R12 and R13, the readings of the dev builds, are in the Phase 1 plan and are recorded in [`decisions.md`](decisions.md).
+This is the specification of the page hazel-tracking serves, and the repository's authority for what it shows: an unintended disagreement between it and the code is a defect in the code, and a change to what the page shows amends this document in the same pull request. The rulings behind it, with their dates and reasons, are in [`decisions.md`](decisions.md), and the intent it serves is in [`northstar.md`](northstar.md). What the page shows is also given to the lab's other programs by two endpoints, which [`endpoints.md`](endpoints.md) specifies. The readings R1 to R11, and R14 to R23 added on 2026-10-03 when the page and the gathering were built, settle what the rulings leave open; each is labelled where it applies. R12 and R13, the readings of the dev builds, are in the Phase 1 plan and are recorded in [`decisions.md`](decisions.md).
 
 ## Purpose and reader
 
@@ -130,7 +130,7 @@ Three colours carry state, from the brand: sage for passing and ready, yellow fo
 
 - The page fits the width of a browser window 1470 CSS pixels wide, the Mac's built-in display at its current scaling, with no type smaller than 12 CSS pixels. The overview fits one screen, 1470 by 800 CSS pixels (that display less the menu bar and a browser's toolbar); the detail and the pull requests grow in height only as their contents grow, and scroll within their tabs. (D8, as amended on 2026-10-03)
 - The interactive elements are the Refresh button, the three tabs, the pull-requests tab's Refresh and Watch, the Watch on each pull request's row in that tab, the information icon in the status bar and the Close of the dialog it opens, and the links to GitHub.
-- It stores and manages no data of its own, and it never writes to GitHub.
+- It stores and manages no data of its own, and it never writes to GitHub; the one result held beyond an open page is the endpoint for repositories' last full gather, in memory and for at most five minutes' use ([`endpoints.md`](endpoints.md#when-the-endpoints-gather)).
 - Nothing on the page, the status bar and its dialog included, ever shows a token, a password or any other secret value; a credential may be named in general terms, such as "the GitHub token was refused".
 - Any device on the development network can open it, with no login, and nothing outside the network can reach it, like the lab's other services.
 
