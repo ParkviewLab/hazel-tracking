@@ -250,7 +250,7 @@ footer.site{margin-top:64px;border-top:3px solid var(--ink);padding-top:20px;fon
     <div class="intent"><div class="num">2</div><h3><span class="view">The detail:</span> everything, for every source.</h3><p>Every fact the Dashboard gathers, in one table per source as wide as the window (in this version, one table of every repository), each growing in height with what it holds.</p></div>
     <div class="intent"><div class="num">3</div><h3><span class="view">The pull requests:</span> the work arriving.</h3><p>Every open pull request into the integration trunks except the back-merges of releases, each linked to it, with its own refresh that gathers the pull requests alone, cheap enough to repeat as often as new work is expected, and a watch the reader starts that repeats it for a few minutes and marks the arrival or departure of a pull request, or a chosen pull request's change of status.</p></div>
     <div class="intent wide every"><div><div class="num">4</div><h3>Safe to leave open.</h3></div><p>Every view and every endpoint is read-only and private: it reads its sources without changing anything it reads, serves the development network alone, and shows no secret, so the page can stay open on any screen in the lab, and its endpoints be read by any program on the development network, whatever sources later phases add.</p></div>
-    <div class="intent wide"><div><div class="num">5</div><h3>One figure everywhere.</h3></div><p>What the views show is also given, read-only, to the lab's other programs, by the same written rules and with the time it was gathered, so that every program that shows a figure shows the page's own, and the token stays on the development server.</p></div>
+    <div class="intent wide"><div><div class="num">5</div><h3>One figure everywhere.</h3></div><p>What the views show is also given, read-only, to the lab's other programs, by the same written rules and with the time it was gathered, so that every program that shows a figure shows one the page's rules make, and the token stays on the development server.</p></div>
   </div>
 
   <section class="reinforce">
@@ -305,11 +305,11 @@ footer.site{margin-top:64px;border-top:3px solid var(--ink);padding-top:20px;fon
         <circle class="node every" cx="24" cy="272" r="8"/><text class="numeral" x="24" y="275.3" text-anchor="middle">4</text>
         <text class="txt ink" x="38" y="275">safe to leave open · all three views stay in sight all day</text>
         <circle class="node" cx="24" cy="296" r="8"/><text class="numeral" x="24" y="299.3" text-anchor="middle">5</text>
-        <text class="txt ink" x="38" y="299">one figure everywhere · other programs show the page's own figures</text>
+        <text class="txt ink" x="38" y="299">one figure everywhere · other programs show figures by the page's rules</text>
       </svg>
     </figure>
     <div class="prose">
-      <p>The overview can leave detail out because the detail view holds it, and the detail view can grow because the overview stays on one screen; that is the trade-off between them, completeness given up on the overview to fit one screen, and fitting given up on the detail to show everything. The pull requests view gathers one thing, so it can be refreshed freely, and the full gather is spent only where the whole picture is needed. Being safe to leave open is what lets all three views stay in sight all day, which is how the reader uses them to monitor the work. The endpoints can give other programs the page's own figures because the rules that make them are the page's, and being safe to leave open is what lets any program read them without a login.</p>
+      <p>The overview can leave detail out because the detail view holds it, and the detail view can grow because the overview stays on one screen; that is the trade-off between them, completeness given up on the overview to fit one screen, and fitting given up on the detail to show everything. The pull requests view gathers one thing, so it can be refreshed freely, and the full gather is spent only where the whole picture is needed. Being safe to leave open is what lets all three views stay in sight all day, which is how the reader uses them to monitor the work. The endpoints can give other programs figures that agree with the page's because the rules that make them are the page's, and being safe to leave open is what lets any program read them without a login.</p>
     </div>
   </section>
 
@@ -318,11 +318,11 @@ footer.site{margin-top:64px;border-top:3px solid var(--ink);padding-top:20px;fon
     <div class="axiom"><span class="big">1</span><div class="k">axiom 1</div><h3>Report, do not judge.</h3><p>Each fact is shown as its source states it; a roll-up, such as "ready to cut a release", follows a written rule and names the condition that fails.</p></div>
     <div class="axiom"><span class="big">2</span><div class="k">axiom 2</div><h3>Gather on request, store nothing beyond a short-lived result:</h3><p>the page is gathered from its sources when it is opened or refreshed, and refreshes itself on a written schedule while it is open; the endpoint for repositories answers from the last full gather while that gather is wholly successful and younger than five minutes, and the endpoint for pull requests gathers on every request; nothing else is held beyond the open page or that result, so what each shows is what the sources said at the time it names; no database, no history.</p></div>
     <div class="axiom"><span class="big">3</span><div class="k">axiom 3</div><h3>Never write to a source.</h3></div>
-    <div class="axiom"><span class="big">4</span><div class="k">axiom 4</div><h3>Show what is unknown:</h3><p>data that could not be gathered is greyed out, and the status bar says why.</p></div>
+    <div class="axiom"><span class="big">4</span><div class="k">axiom 4</div><h3>Show what is unknown:</h3><p>data that could not be gathered is greyed out on the page, and carried as not gathered, never as a value, in an answer; the status bar, or the answer's problems, says why.</p></div>
     <div class="axiom"><span class="big">5</span><div class="k">axiom 5</div><h3>One window wide:</h3><p>a view wider than the window is a defect; the overview fits one screen, and the other views grow in height only as their contents grow.</p></div>
-    <div class="axiom"><span class="big">6</span><div class="k">axiom 6</div><h3>No secret on the page, anywhere.</h3></div>
+    <div class="axiom"><span class="big">6</span><div class="k">axiom 6</div><h3>No secret on the page or in any answer, anywhere.</h3></div>
     <div class="axiom"><span class="big">7</span><div class="k">axiom 7</div><h3>The development network alone:</h3><p>it serves nothing outside it.</p></div>
-    <div class="axiom"><span class="big">8</span><div class="k">axiom 8</div><h3>One source's failure never hides another's:</h3><p>each source is gathered on its own, what it could not give is greyed, and the rest of the page stands.</p></div>
+    <div class="axiom"><span class="big">8</span><div class="k">axiom 8</div><h3>One source's failure never hides another's:</h3><p>each source is gathered on its own, what it could not give is greyed, and the rest of the page, or of the answer, stands.</p></div>
   </div>
 
   <h2 class="section-label" style="--ac:var(--ink)">What hazel-tracking is not</h2>
