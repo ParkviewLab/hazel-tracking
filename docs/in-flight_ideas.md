@@ -32,7 +32,11 @@ Once the lab's services are a source: for each service, the version its running 
 
 ### Each source's age
 
-Once there is more than one source, each gathered at its own moment, one age for the page is no longer true: each source's facts carry their own "as of" on the overview, and its own age in the chrome or in its detail tab.
+Once there is more than one source, each gathered at its own moment, one age for the page is no longer true: each source's facts carry their own "as of" on the overview, and its own age in the chrome or in its detail tab. The endpoints under `/api/v1` bear on it: each answer carries one `gathered_at` and one `age_seconds`, and `v1` promises that no field changes its meaning ([`endpoints.md`](endpoints.md#the-form-of-an-answer)), so a source's own age needs new fields beside them, such as an age for each source with `gathered_at` the oldest, or a `v2` that moves the age into each source.
+
+### A client that reads too often
+
+The endpoints answer any program on the development network, with no login ([`endpoints.md`](endpoints.md)). `/api/v1/pull-requests` gathers on every request, at about 1 point, and `/api/v1/repositories` gathers afresh on every request while its gathers are not wholly successful, at tens of points; a program that read either many times a minute would spend the token's hourly budget, which the open page shares, and the page would then show what it could not gather. The fourth intent, "Safe to leave open", promises the page can be left open; whether that asks for a limit on how often the endpoints gather (a shortest interval between gathers, the pull requests shared for a few seconds, or a refusal with `429` beyond a rate) is open. No client read often enough to matter when it was raised, on 29 November 2026.
 
 ### The later phases
 

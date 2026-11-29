@@ -10,15 +10,15 @@ Designed HTML presentation of northstar.md (the canonical source: MD wins if the
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The canonical statement of what hazel-tracking is for: its four intents, its eight axioms and what it is not.">
+<meta name="description" content="The canonical statement of what hazel-tracking is for: its five intents, its eight axioms and what it is not.">
 <title>ParkviewLab · hazel-tracking northstar</title>
 <style>
 /* ParkviewLab brand: see the handbook's docs/brand.md. The first :root block is the brand's, copied verbatim; the second adds the hairline tone the handbook's own northstar uses.
 
    Palette, chosen once and used throughout: the brand's three colours, and no other hue.
-   - teal-deep: the title, the wordmark, the view names and numerals, the top edge of the three view intents, and the figures' strokes, windows and arrows;
+   - teal-deep: the title, the wordmark, the view names and numerals, the top edge of the three view intents and of the fifth, and the figures' strokes, windows and arrows;
    - teal: the rule under the title, the axioms' edge, and the marks inside the figures;
-   - sage: the mark's foliage, and the fourth intent, the one that holds for every view: its card's top edge, its node, and the outline that encloses the three views in the figure.
+   - sage: the mark's foliage, and the fourth intent, the one that holds for every view: its card's top edge, its node, and the outline that encloses the three views and the endpoints in the figure.
    The rest is paper and ink: ink for text and borders, the paper surfaces, muted for secondary text. The Bauhaus accents (red, blue, yellow) are declared with the brand's block and not used.
 
    Michroma is embedded unmodified from the handbook's brand/fonts/michroma-latin.woff2 as a base64 woff2 data: URI, so the file makes no network call. The typeface is by The Michroma Project Authors, under the SIL Open Font License 1.1; the licence text is the handbook's LICENSES/OFL-1.1.txt. The logo mark in the header is the brand's logo-only mark (brand/logos/parkview_lab_color_logo_only.svg), all rights reserved. */
@@ -68,7 +68,7 @@ header.site .word small{display:block;color:var(--muted);font-size:10.5px;letter
 .panel .lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin:0 0 8px;}
 .panel svg,.figure svg{width:100%;height:auto;display:block;}
 
-/* Intents: the three views side by side, and under them, as wide as all three, the intent that holds for every view */
+/* Intents: the three views side by side, and under them, as wide as all three, the intent that holds for every view, and under that, as wide, the fifth */
 .umbrella{font-size:16px;max-width:760px;margin:0 0 18px;}
 .intents{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:8px 0;}
 .intent{position:relative;background:var(--card);border:2px solid var(--ink);padding:24px 20px 20px;overflow:hidden;}
@@ -77,8 +77,9 @@ header.site .word small{display:block;color:var(--muted);font-size:10.5px;letter
 .intent h3{font-family:var(--display);font-size:14px;letter-spacing:.01em;line-height:1.5;margin:6px 0 10px;}
 .intent h3 .view{display:block;font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--teal-deep);margin:0 0 4px;}
 .intent p{font-size:14px;color:var(--muted);margin:0;}
-.intent.every{--ac:var(--sage);grid-column:1 / -1;display:grid;grid-template-columns:250px 1fr;column-gap:28px;align-items:center;}
-.intent.every h3{margin-bottom:0;}
+.intent.every{--ac:var(--sage);}
+.intent.wide{grid-column:1 / -1;display:grid;grid-template-columns:250px 1fr;column-gap:28px;align-items:center;}
+.intent.wide h3{margin-bottom:0;}
 
 /* How the intents reinforce each other: the one figure, then the paragraph it shows */
 .reinforce{margin:56px 0 0;}
@@ -130,7 +131,7 @@ footer.site{margin-top:64px;border-top:3px solid var(--ink);padding-top:20px;fon
 /* The intent cards stack a little before the rest: three to a row grow too narrow, and two to a row would set the third view apart from the other two */
 @media (max-width:760px){
   .intents{grid-template-columns:1fr;}
-  .intent.every{grid-template-columns:1fr;}
+  .intent.wide{grid-template-columns:1fr;}
 }
 @media (max-width:680px){
   .contrast,.axioms{grid-template-columns:1fr;}
@@ -188,11 +189,11 @@ footer.site{margin-top:64px;border-top:3px solid var(--ink);padding-top:20px;fon
     <h1>hazel-tracking</h1>
     <div class="rule"></div>
     <h2 class="section-label">What it is</h2>
-    <p class="lede">The ParkviewLab Engineering Dashboard, served on the development server: three views of the present state of every ParkviewLab repository (an overview, the detail and the open pull requests), and in later phases the lab's services and development machines.</p>
+    <p class="lede">The ParkviewLab Engineering Dashboard, served on the development server: three views of the present state of every ParkviewLab repository (an overview, the detail and the open pull requests), and in later phases the lab's services and development machines; and, for the lab's other programs, the same facts as data.</p>
   </div>
 
   <h2 class="section-label">Why it exists</h2>
-  <p class="statement">To let one person see, in a single browser window and without searching, what is going on now and what needs attention, instead of visiting GitHub, BookStack, the development server and each machine in turn.</p>
+  <p class="statement">To let one person see, in a single browser window and without searching, what is going on now and what needs attention, instead of visiting GitHub, BookStack, the development server and each machine in turn. And to let the lab's other programs show the same figures by the same rules, without each reading GitHub for itself or holding a token of its own.</p>
   <div class="contrast">
     <figure class="panel">
       <figcaption class="lbl">in turn</figcaption>
@@ -243,19 +244,20 @@ footer.site{margin-top:64px;border-top:3px solid var(--ink);padding-top:20px;fon
   </div>
 
   <h2 class="section-label">Intents</h2>
-  <p class="umbrella">hazel-tracking serves four complementary intents, presented as peers: the first three are its three views, and the fourth holds for every view.</p>
+  <p class="umbrella">hazel-tracking serves five complementary intents, presented as peers: the first three are its three views, the fourth holds for every view and every endpoint, and the fifth gives what the views show to the lab's other programs.</p>
   <div class="intents">
     <div class="intent"><div class="num">1</div><h3><span class="view">The overview:</span> what needs attention, at a glance.</h3><p>One screen, with no scrolling and nothing to click through, shows what is waiting on the reader from every source the Dashboard reads, and the state of each thing it reads (in this version, the release state of every repository); once the Atlas generator groups the repositories into projects, one screen per grouping.</p></div>
     <div class="intent"><div class="num">2</div><h3><span class="view">The detail:</span> everything, for every source.</h3><p>Every fact the Dashboard gathers, in one table per source as wide as the window (in this version, one table of every repository), each growing in height with what it holds.</p></div>
     <div class="intent"><div class="num">3</div><h3><span class="view">The pull requests:</span> the work arriving.</h3><p>Every open pull request into the integration trunks except the back-merges of releases, each linked to it, with its own refresh that gathers the pull requests alone, cheap enough to repeat as often as new work is expected, and a watch the reader starts that repeats it for a few minutes and marks the arrival or departure of a pull request, or a chosen pull request's change of status.</p></div>
-    <div class="intent every"><div><div class="num">4</div><h3>Safe to leave open.</h3></div><p>Every view is read-only and private: it reads its sources without changing anything it reads, serves the development network alone, and shows no secret, so the page can stay open on any screen in the lab, whatever sources later phases add.</p></div>
+    <div class="intent wide every"><div><div class="num">4</div><h3>Safe to leave open.</h3></div><p>Every view and every endpoint is read-only and private: it reads its sources without changing anything it reads, serves the development network alone, and shows no secret, so the page can stay open on any screen in the lab, and its endpoints be read by any program on the development network, whatever sources later phases add.</p></div>
+    <div class="intent wide"><div><div class="num">5</div><h3>One figure everywhere.</h3></div><p>What the views show is also given, read-only, to the lab's other programs, by the same written rules and with the time it was gathered, so that every program that shows a figure shows one the page's rules make, and the token stays on the development server.</p></div>
   </div>
 
   <section class="reinforce">
     <h3>How the intents reinforce each other</h3>
     <figure class="figure">
-      <svg viewBox="0 0 524 292" role="img" aria-label="the overview fits one screen and the detail grows below it, the trade-off between them; the full gather serves those two, the pull requests have their own refresh, and all three views sit inside the fourth intent, safe to leave open">
-        <rect class="enclose" x="4" y="4" width="516" height="284" rx="6"/>
+      <svg viewBox="0 0 524 316" role="img" aria-label="the overview fits one screen and the detail grows below it, the trade-off between them; the full gather serves those two, the pull requests have their own refresh; all three views, and the endpoints that give their figures to other programs, sit inside the fourth intent, safe to leave open">
+        <rect class="enclose" x="4" y="4" width="516" height="308" rx="6"/>
         <text class="txt ink" x="176" y="20" text-anchor="middle">the full gather</text>
         <text class="txt sm" x="176" y="32" text-anchor="middle">spent only where the whole picture is needed</text>
         <path class="lead thin" d="M16,47 L16,40 L336,40 L336,47"/>
@@ -302,28 +304,30 @@ footer.site{margin-top:64px;border-top:3px solid var(--ink);padding-top:20px;fon
         <text class="txt sm" x="366" y="241">refreshed freely</text>
         <circle class="node every" cx="24" cy="272" r="8"/><text class="numeral" x="24" y="275.3" text-anchor="middle">4</text>
         <text class="txt ink" x="38" y="275">safe to leave open · all three views stay in sight all day</text>
+        <circle class="node" cx="24" cy="296" r="8"/><text class="numeral" x="24" y="299.3" text-anchor="middle">5</text>
+        <text class="txt ink" x="38" y="299">one figure everywhere · other programs show figures by the page's rules</text>
       </svg>
     </figure>
     <div class="prose">
-      <p>The overview can leave detail out because the detail view holds it, and the detail view can grow because the overview stays on one screen; that is the trade-off between them, completeness given up on the overview to fit one screen, and fitting given up on the detail to show everything. The pull requests view gathers one thing, so it can be refreshed freely, and the full gather is spent only where the whole picture is needed. Being safe to leave open is what lets all three views stay in sight all day, which is how the reader uses them to monitor the work.</p>
+      <p>The overview can leave detail out because the detail view holds it, and the detail view can grow because the overview stays on one screen; that is the trade-off between them, completeness given up on the overview to fit one screen, and fitting given up on the detail to show everything. The pull requests view gathers one thing, so it can be refreshed freely, and the full gather is spent only where the whole picture is needed. Being safe to leave open is what lets all three views stay in sight all day, which is how the reader uses them to monitor the work. The endpoints can give other programs figures that agree with the page's because the rules that make them are the page's, and being safe to leave open is what lets any program read them without a login.</p>
     </div>
   </section>
 
   <h2 class="section-label" style="--ac:var(--teal)">Axioms</h2>
   <div class="axioms">
     <div class="axiom"><span class="big">1</span><div class="k">axiom 1</div><h3>Report, do not judge.</h3><p>Each fact is shown as its source states it; a roll-up, such as "ready to cut a release", follows a written rule and names the condition that fails.</p></div>
-    <div class="axiom"><span class="big">2</span><div class="k">axiom 2</div><h3>Gather on request, store nothing:</h3><p>the page is gathered from its sources when it is opened or refreshed, and refreshes itself on a written schedule while it is open; nothing is held beyond the open page, so what it shows is what the sources said at the time it names; no database, no cache, no history.</p></div>
+    <div class="axiom"><span class="big">2</span><div class="k">axiom 2</div><h3>Gather on request, store nothing beyond a short-lived result:</h3><p>the page is gathered from its sources when it is opened or refreshed, and refreshes itself on a written schedule while it is open; the endpoint for repositories answers from the last full gather while that gather is wholly successful and younger than five minutes, and the endpoint for pull requests gathers on every request; nothing else is held beyond the open page or that result, so what each shows is what the sources said at the time it names; no database, no history.</p></div>
     <div class="axiom"><span class="big">3</span><div class="k">axiom 3</div><h3>Never write to a source.</h3></div>
-    <div class="axiom"><span class="big">4</span><div class="k">axiom 4</div><h3>Show what is unknown:</h3><p>data that could not be gathered is greyed out, and the status bar says why.</p></div>
+    <div class="axiom"><span class="big">4</span><div class="k">axiom 4</div><h3>Show what is unknown:</h3><p>data that could not be gathered is greyed out on the page, and carried as not gathered, never as a value, in an answer; the status bar, or the answer's problems, says why.</p></div>
     <div class="axiom"><span class="big">5</span><div class="k">axiom 5</div><h3>One window wide:</h3><p>a view wider than the window is a defect; the overview fits one screen, and the other views grow in height only as their contents grow.</p></div>
-    <div class="axiom"><span class="big">6</span><div class="k">axiom 6</div><h3>No secret on the page, anywhere.</h3></div>
+    <div class="axiom"><span class="big">6</span><div class="k">axiom 6</div><h3>No secret on the page or in any answer, anywhere.</h3></div>
     <div class="axiom"><span class="big">7</span><div class="k">axiom 7</div><h3>The development network alone:</h3><p>it serves nothing outside it.</p></div>
-    <div class="axiom"><span class="big">8</span><div class="k">axiom 8</div><h3>One source's failure never hides another's:</h3><p>each source is gathered on its own, what it could not give is greyed, and the rest of the page stands.</p></div>
+    <div class="axiom"><span class="big">8</span><div class="k">axiom 8</div><h3>One source's failure never hides another's:</h3><p>each source is gathered on its own, what it could not give is greyed, and the rest of the page, or of the answer, stands.</p></div>
   </div>
 
   <h2 class="section-label" style="--ac:var(--ink)">What hazel-tracking is not</h2>
   <div class="nots">
-    <div class="not"><h3>Not an alerting system:</h3><p>it keeps no history, draws no graphs, and tells nothing to anyone not looking at it; it is the reader who monitors.</p></div>
+    <div class="not"><h3>Not an alerting system:</h3><p>it keeps no history, draws no graphs, and tells nothing to anyone not looking at it; it sends nothing, and a program that shows its figures asks for them; it is the reader who monitors.</p></div>
     <div class="not"><h3>Not a control panel:</h3><p>it changes nothing anywhere.</p></div>
     <div class="not"><h3>Not a task list:</h3><p>nothing on it is entered by hand.</p></div>
     <div class="not"><h3>Not public:</h3><p>it serves the development network only.</p></div>
