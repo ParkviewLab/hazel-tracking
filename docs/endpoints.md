@@ -58,7 +58,7 @@ A gathered value may itself be empty: `{"state": "gathered", "value": null}` (no
 
 ### Status codes
 
-Every answer the service can make is `200`, a partial gather's and a gather cut short by the wait included: what could not be gathered is stated in the answer, never by the code. `503` is answered only where the gather raised before it returned anything, with `{"error": "the gather failed", "kind": "<the kind of the error>"}` and never the error's message, which could hold whatever a source's answer held. A method other than `GET` is `405`.
+Every answer the service can make is `200`, a partial gather's and a gather cut short by the wait included: what could not be gathered is stated in the answer, never by the code. `503` is answered only where the gather raised before it returned anything, with `{"error": "the gather failed", "kind": "<the kind of the error>"}` and never the error's message, which has not passed the redaction a problem's detail passes. A method other than `GET` is `405`.
 
 ## `GET /api/v1/repositories`
 
@@ -132,26 +132,26 @@ The list is every open pull request into a repository's integration trunk across
 
 ## An example
 
-A repository's answer, shortened to one repository, from the test scenarios:
+A repository's answer, shortened to one repository, from the test scenarios, with `TZ` set to `America/Los_Angeles`:
 
 ```json
 {
-  "gathered_at": "2026-10-03T13:03:12+00:00",
+  "gathered_at": "2026-10-03T06:03:12-07:00",
   "age_seconds": 42.0,
   "max_age_seconds": 300.0,
   "duration_seconds": 3.1,
   "completed": true,
   "sources": ["GitHub"],
   "archived": {"state": "gathered", "value": 2},
-  "rate_limit": {"remaining": 4832, "resets_at": "2026-10-03T13:47:12+00:00"},
-  "credential_expires_at": "2027-09-18T13:03:12+00:00",
+  "rate_limit": {"remaining": 4832, "resets_at": "2026-10-03T06:47:12-07:00"},
+  "credential_expires_at": "2027-09-18T06:03:12-07:00",
   "problems": [],
   "repositories": [
     {
       "name": "ParkviewLab/conception-space",
       "url": "https://github.com/ParkviewLab/conception-space",
       "trunks": {"integration": "develop", "release": "main"},
-      "last_push": {"state": "gathered", "value": "2026-10-03T12:21:12+00:00"},
+      "last_push": {"state": "gathered", "value": "2026-10-03T05:21:12-07:00"},
       "open_issues": {"state": "gathered", "value": 2},
       "newest_tag": {"state": "gathered", "value": "v0.8.9"},
       "newest_release": {"state": "gathered", "value": "v0.8.9"},

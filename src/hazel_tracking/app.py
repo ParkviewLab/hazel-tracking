@@ -124,7 +124,7 @@ def install(
         gather_pull_requests = gather_open_pull_requests
 
     _register_routes(cfg)
-    api.register(gather, gather_pull_requests)
+    api.register(gather, gather_pull_requests, cfg.time_zone)
     page.register(cfg, gather, gather_pull_requests)
 
 

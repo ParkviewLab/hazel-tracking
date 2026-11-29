@@ -23,17 +23,19 @@ changes no answer.
 
 Every answer is 200, a partial gather's included; 503 only where the gather
 raised before it returned, and then the body names the kind of the error alone,
-never its message, which could hold whatever an answer held.
+never its message, which has not passed the redaction a problem's detail passes.
 """
 
 from __future__ import annotations
 
 import asyncio
+import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from fastapi.responses import JSONResponse
 from nicegui import app
@@ -68,6 +70,8 @@ PULL_REQUESTS_PATH = f"{PREFIX}/pull-requests"
 GITHUB_URL = "https://github.com"
 
 type Json = Any
+
+_log = logging.getLogger(__name__)
 
 # The tokens, each beside the enumeration value whose page words it stands for.
 CHECK_STATE_TOKENS: dict[CheckState, str] = {
@@ -106,8 +110,9 @@ def optional[T](value: T | None, encode: Callable[[T], Json]) -> Json:
     return None if value is None else encode(value)
 
 
-def time_of(moment: datetime) -> str:
-    return moment.isoformat()
+def time_of(moment: datetime, zone: ZoneInfo) -> str:
+    """A time in the lab's zone, as the page shows it, with its offset."""
+    return moment.astimezone(zone).isoformat()
 
 
 # ---- the parts ------------------------------------------------------------------------
@@ -121,8 +126,8 @@ def problem(p: Problem) -> Json:
     }
 
 
-def rate_limit(r: RateLimit) -> Json:
-    return {"remaining": r.remaining, "resets_at": time_of(r.resets_at)}
+def rate_limit(r: RateLimit, zone: ZoneInfo) -> Json:
+    return {"remaining": r.remaining, "resets_at": time_of(r.resets_at, zone)}
 
 
 def pull_request_ref(ref: PullRequestRef) -> Json:
@@ -171,7 +176,7 @@ def overview(row: OverviewRow) -> Json:
     }
 
 
-def repository(repo: Repository) -> Json:
+def repository(repo: Repository, zone: ZoneInfo) -> Json:
     unreleased = optional(
         repo.unreleased,
         lambda u: {"pull_requests": fact(u.pull_requests), "documentation": fact(u.documentation)},
@@ -180,7 +185,7 @@ def repository(repo: Repository) -> Json:
         "name": repo.name,
         "url": f"{GITHUB_URL}/{repo.name}",
         "trunks": {"integration": repo.trunks.integration, "release": repo.trunks.release},
-        "last_push": fact(repo.last_push, lambda t: optional(t, time_of)),
+        "last_push": fact(repo.last_push, lambda t: optional(t, lambda m: time_of(m, zone))),
         "open_issues": fact(repo.open_issues),
         "newest_tag": fact(repo.newest_tag),
         "newest_release": fact(repo.newest_release),
@@ -202,9 +207,9 @@ def open_pull_request(o: OpenPullRequest) -> Json:
 # ---- the two answers ------------------------------------------------------------------
 
 
-def repositories_answer(snapshot: Snapshot, age_seconds: float) -> Json:
+def repositories_answer(snapshot: Snapshot, age_seconds: float, zone: ZoneInfo) -> Json:
     return {
-        "gathered_at": time_of(snapshot.began_at),
+        "gathered_at": time_of(snapshot.began_at, zone),
         "age_seconds": round(age_seconds, 3),
         "max_age_seconds": API_MAX_AGE_SECONDS,
         "duration_seconds": round(snapshot.duration_seconds, 3),
@@ -213,20 +218,20 @@ def repositories_answer(snapshot: Snapshot, age_seconds: float) -> Json:
         "archived": {"state": "not_gathered"}
         if snapshot.archived is None
         else {"state": "gathered", "value": snapshot.archived},
-        "rate_limit": optional(snapshot.rate_limit, rate_limit),
-        "credential_expires_at": optional(snapshot.credential_expires_at, time_of),
+        "rate_limit": optional(snapshot.rate_limit, lambda r: rate_limit(r, zone)),
+        "credential_expires_at": optional(snapshot.credential_expires_at, lambda m: time_of(m, zone)),
         "problems": [problem(p) for p in snapshot.problems],
-        "repositories": [repository(r) for r in snapshot.repositories],
+        "repositories": [repository(r, zone) for r in snapshot.repositories],
     }
 
 
-def pull_requests_answer(snapshot: PullRequestsSnapshot, age_seconds: float) -> Json:
+def pull_requests_answer(snapshot: PullRequestsSnapshot, age_seconds: float, zone: ZoneInfo) -> Json:
     return {
-        "gathered_at": time_of(snapshot.began_at),
+        "gathered_at": time_of(snapshot.began_at, zone),
         "age_seconds": round(age_seconds, 3),
         "duration_seconds": round(snapshot.duration_seconds, 3),
         "completed": snapshot.completed,
-        "rate_limit": optional(snapshot.rate_limit, rate_limit),
+        "rate_limit": optional(snapshot.rate_limit, lambda r: rate_limit(r, zone)),
         "problems": [problem(p) for p in snapshot.problems],
         "pull_requests": fact(snapshot.pull_requests, lambda ps: [open_pull_request(o) for o in ps]),
     }
@@ -276,6 +281,9 @@ class SharedGather:
             return kept.snapshot, self._clock() - kept.started
         if self._running is None:
             self._running = asyncio.ensure_future(self._run())
+            # Retrieve the outcome even where every caller has gone away, so that a failure is
+            # never logged by asyncio with its message, which has not passed the redaction.
+            self._running.add_done_callback(_retrieve)
         # Shielded, so that a caller who goes away does not cancel the others' gather.
         done = await asyncio.shield(self._running)
         return done.snapshot, self._clock() - done.started
@@ -294,31 +302,38 @@ class SharedGather:
         return done
 
 
+def _retrieve(task: asyncio.Task[_Kept]) -> None:
+    if not task.cancelled() and task.exception() is not None:
+        _log.warning("a gather for the endpoint for repositories failed: %s", type(task.exception()).__name__)
+
+
 def _failed(error: BaseException) -> JSONResponse:
+    # The kind alone, here and in the log: the message has not passed the redaction a problem's detail passes.
+    _log.warning("an endpoint's gather failed: %s", type(error).__name__)
     return JSONResponse(status_code=503, content={"error": "the gather failed", "kind": type(error).__name__})
 
 
-def register(gather: Gather, gather_pull_requests: GatherPullRequests) -> SharedGather:
+def register(gather: Gather, gather_pull_requests: GatherPullRequests, zone: ZoneInfo) -> SharedGather:
     """Register the two endpoints on NiceGUI's app; idempotent, as the ops endpoints are."""
     for path in (REPOSITORIES_PATH, PULL_REQUESTS_PATH):
         app.remove_route(path)
     shared = SharedGather(gather)
 
-    @app.get(REPOSITORIES_PATH, tags=["api"])
+    @app.get(REPOSITORIES_PATH, tags=["api"], response_model=None)
     async def repositories() -> Json:
         try:
             snapshot, age = await shared.get()
         except Exception as error:
             return _failed(error)
-        return repositories_answer(snapshot, age)
+        return repositories_answer(snapshot, age, zone)
 
-    @app.get(PULL_REQUESTS_PATH, tags=["api"])
+    @app.get(PULL_REQUESTS_PATH, tags=["api"], response_model=None)
     async def pull_requests() -> Json:
         started = time.monotonic()
         try:
             snapshot = await gather_pull_requests()
         except Exception as error:
             return _failed(error)
-        return pull_requests_answer(snapshot, time.monotonic() - started)
+        return pull_requests_answer(snapshot, time.monotonic() - started, zone)
 
     return shared
