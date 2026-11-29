@@ -52,6 +52,9 @@ WATCH_LIMIT_SECONDS = 600.0
 # The status bar turns the token's expiry yellow this many days before it
 # (docs/what-it-shows.md, "Data not gathered and the status bar").
 TOKEN_EXPIRY_WARNING_DAYS = 30
+# The endpoint for repositories answers from the last full gather while it is wholly
+# successful and younger than this (docs/endpoints.md, "When the endpoints gather").
+API_MAX_AGE_SECONDS = 300.0
 
 
 @dataclass(frozen=True)

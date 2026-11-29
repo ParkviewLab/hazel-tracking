@@ -2,17 +2,18 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-"""The NiceGUI application: the handbook's two ops endpoints, the page, `install()` and `run()`.
+"""The NiceGUI application: the handbook's two ops endpoints, the endpoints under `/api/v1`,
+the page, `install()` and `run()`.
 
 `install()` registers everything on NiceGUI's app and is what `__main__` calls
-before `run()`; the tests call it too. It binds the two gathers to the page: the
-page awaits a zero-argument `Gather` for the full snapshot and a zero-argument
+before `run()`; the tests call it too. It binds the two gathers to the page and
+to the endpoints of `api.py`: each awaits a zero-argument `Gather` for the full snapshot and a zero-argument
 `GatherPullRequests` for the open pull requests alone, each of which here opens
 one `httpx.AsyncClient` from `http_client_factory`, runs its function of
 `hazel_tracking.gather` with it and closes it. A test passes stubs for the page,
 or a factory whose client talks to a fake GitHub through an `httpx` transport.
 
-The token travels only in the client's `Authorization` header; neither endpoint
+The token travels only in the client's `Authorization` header; no endpoint
 reports it, and nothing here logs it.
 """
 
@@ -25,8 +26,8 @@ from typing import TypedDict
 import httpx
 from nicegui import app, ui
 
+from hazel_tracking import api, page
 from hazel_tracking import gather as gathering
-from hazel_tracking import page
 from hazel_tracking.config import DISPLAY_NAME, NAME, VERSION, Config
 from hazel_tracking.model import Gather, GatherPullRequests, PullRequestsSnapshot, Snapshot
 
@@ -99,10 +100,10 @@ def install(
     gather_pull_requests: GatherPullRequests | None = None,
     http_client_factory: Callable[[], httpx.AsyncClient] | None = None,
 ) -> None:
-    """Register the app on NiceGUI's app: the two ops endpoints and the page.
+    """Register the app on NiceGUI's app: the two ops endpoints, the endpoints under `/api/v1` and the page.
 
     `gather` and `gather_pull_requests` are what the page awaits for its two
-    snapshots; by default each is the gathering, reading through a client from
+    snapshots, and what the endpoints await for theirs; by default each is the gathering, reading through a client from
     `http_client_factory`, whose default is `default_http_client(cfg)`. The
     factory serves only the gathers not given here.
     """
@@ -123,6 +124,7 @@ def install(
         gather_pull_requests = gather_open_pull_requests
 
     _register_routes(cfg)
+    api.register(gather, gather_pull_requests)
     page.register(cfg, gather, gather_pull_requests)
 
 
