@@ -136,6 +136,11 @@ def short_name(name: str) -> str:
     return name.split("/", 1)[1] if "/" in name else name
 
 
+def row_key(name: str) -> str:
+    """A row's repository, `owner/name`, as the attribute by which a fragment chooses it."""
+    return f' data-repo="{escape(name)}"'
+
+
 def repository_cell(name: str) -> str:
     """The repository's name, linked to it on GitHub; the full `owner/name` is the link's title."""
     return (

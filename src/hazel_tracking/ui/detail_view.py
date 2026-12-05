@@ -39,7 +39,7 @@ COLUMNS = (
 
 def row(repo: Repository, now: datetime, zone: ZoneInfo) -> str:
     return (
-        "<tr>"
+        f"<tr{cells.row_key(repo.name)}>"
         f'<td class="repo">{cells.repository_cell(repo.name)}</td>'
         f"<td>{cells.last_push_cell(repo, now, zone)}</td>"
         f"<td>{cells.issues_cell(repo)}</td>"
