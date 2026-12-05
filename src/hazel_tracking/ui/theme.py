@@ -170,6 +170,11 @@ table.sheet.prlist .prcol-watch {{ width:110px; text-align:right; }}
    here rather than taken from the button's own `size` property. */
 .prcol-watch .q-btn {{ font-size:12px; min-height:22px; padding:0 8px; }}
 
+/* The row a fragment chose: the brand's teal, outside the three colours of state, as a rule at its
+   left edge and the brand's deep teal behind it, so that it reads without colour as well. */
+tr.chosen > td {{ background:var(--teal-deep); }}
+tr.chosen > td:first-child {{ box-shadow:inset 3px 0 0 var(--teal); }}
+
 .wrap {{ white-space:normal; }}
 .tabbar {{ border-bottom:1px solid var(--line); }}
 .chrome {{ background:var(--bg); }}
