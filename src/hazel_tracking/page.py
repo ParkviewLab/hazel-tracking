@@ -49,6 +49,7 @@ from hazel_tracking.model import (
 )
 from hazel_tracking.ui import (
     cells,
+    chosen_row,
     detail_view,
     overview_view,
     pull_requests_view,
@@ -134,6 +135,7 @@ class Dashboard:
 
     def build(self) -> None:
         ui.add_head_html(theme.head_html())
+        ui.add_head_html(chosen_row.head_html())
         ui.dark_mode().enable()
         ui.colors(primary=theme.TEAL_DEEP, secondary=theme.SAGE, accent=theme.TEAL)
         ui.page_title(DISPLAY_NAME)
@@ -179,7 +181,7 @@ class Dashboard:
     def _tabs(self) -> None:
         with ui.tabs().props("dense no-caps align=left").classes("w-full tabbar") as tabs:
             self._overview_tab = ui.tab(OVERVIEW)
-            self._detail_tab = ui.tab(DETAIL)
+            self._detail_tab = ui.tab(DETAIL).classes(chosen_row.DETAIL_TAB_CLASS)
             self._pull_requests_tab = ui.tab(PULL_REQUESTS)
         self._tab_bar = tabs
         tabs.set_value(OVERVIEW)
@@ -187,7 +189,11 @@ class Dashboard:
             with ui.tab_panel(self._overview_tab):
                 self._overview = ui.html("", sanitize=False).classes("w-full").mark("overview")
             with ui.tab_panel(self._detail_tab):
-                self._detail = ui.html("", sanitize=False).classes("w-full").mark("detail")
+                self._detail = (
+                    ui.html("", sanitize=False)
+                    .classes(f"w-full {chosen_row.DETAIL_VIEW_CLASS}")
+                    .mark("detail")
+                )
             with ui.tab_panel(self._pull_requests_tab).classes("framed"):
                 self._pull_requests_panel()
 

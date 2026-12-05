@@ -17,6 +17,8 @@ This is the specification of the two endpoints through which hazel-tracking give
 
 Both are served on port 35850 beside the page, on the development network alone, with plain HTTP and no login, as the page is. They answer `GET` alone; they write to no source, keep nothing on disk and send no CORS header, since their clients are programs and not pages of another origin. They carry exactly what the page shows, the token's expiry included, and nothing the page does not show, so no answer holds a token or any other secret. `/health` and `/admin/version` are outside `/api/v1` and are described in the [README](../README.md#endpoints).
 
+A program that shows the page itself, rather than reading an answer, can point it at one repository with the fragment `#repo=<owner>/<name>` (for example `http://trixie.local:35850/#repo=ParkviewLab/luxprax`): the page switches to the detail, scrolls that row into view and marks it, without a reload. The fragment is the page's, not an endpoint's, and is specified in [`what-it-shows.md`](what-it-shows.md#a-row-chosen-by-the-address).
+
 ## When the endpoints gather
 
 `/api/v1/pull-requests` runs the gather the pull-requests tab's own Refresh runs, one search, on every request; it touches neither the page's gathers nor the other endpoint's.

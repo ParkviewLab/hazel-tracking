@@ -82,7 +82,7 @@ def line(row: OverviewRow) -> str:
     the same three facts the detail's Release column reads."""
     quiet = "" if row.waiting else ' class="quiet"'
     return (
-        f"<tr{quiet}>"
+        f"<tr{cells.row_key(row.name)}{quiet}>"
         f'<td class="repo">{cells.repository_cell(row.name)}</td>'
         f"<td>{release_state_cell(row)}</td>"
         f"<td>{cells.readiness_cell(row, with_count=True)}</td>"

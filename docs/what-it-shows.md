@@ -40,6 +40,10 @@ One screen, a repository each, distilled from the detail's gather. For each repo
 
 A repository with nothing waiting on the reader is shown quietly, with its release state and its readiness, so that the eye goes to those that need something. A fact that could not be gathered counts as waiting: what is unknown is shown, not hidden. A release ready to cut and a pending back-merge are the readiness indicator's own words, so each is shown once, in readiness, and the line's not being quiet is what marks the repository as waiting. (R19) Everything else (the last push, the branches and their lag, the tag and the Release told apart, the individual pull requests) is on the detail tab.
 
+## A row chosen by the address
+
+The page's address may end in a fragment of the form `#repo=<owner>/<name>`, for example `http://trixie.local:35850/#repo=ParkviewLab/luxprax`, so that another program that keeps the page open can point at one repository. On opening the page with that fragment, and whenever the fragment changes afterwards, the page switches to the detail, scrolls that repository's row into view and marks it, in the overview as well; a change of fragment does not reload the page. The mark stays, through every later gather, until another fragment chooses another row; a fragment that names no repository marks none, and the page without a fragment marks none. The name is matched without regard to case, as GitHub matches it. Setting the fragment the page already has is no change and does nothing; to bring the same row back into view, a program first sets another fragment, `#` for one. All of this is done in the browser, and the service is not told which row is chosen.
+
 ## The detail
 
 One table, a row per repository in name order, with these columns in this order. The table is as wide as the window and scrolls vertically within its tab.
@@ -124,7 +128,7 @@ The status bar states the health of the last gather in one sentence, such as "Ga
 
 ## Colour and shape
 
-Three colours carry state, from the brand: sage for passing and ready, yellow for running and pending, and red for failing and conflicts. Each state also carries its own word or shape, so that every state reads without colour. Grey, for data not gathered, carries no state and is not among the three; the chrome sits on the page's own ground. (R10, as amended on 2026-10-03)
+Three colours carry state, from the brand: sage for passing and ready, yellow for running and pending, and red for failing and conflicts. Each state also carries its own word or shape, so that every state reads without colour. Grey, for data not gathered, carries no state and is not among the three; nor is the brand's teal that marks a row chosen by the address, a rule at the row's left edge over a deep-teal ground; the chrome sits on the page's own ground. (R10, as amended on 2026-10-03)
 
 ## Constraints
 
