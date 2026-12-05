@@ -4,6 +4,20 @@ All notable changes to this project are recorded here.
 
 ## [Unreleased]
 
+## [v0.3.0] - 2026-12-05
+
+### Highlights
+
+You can now link to a single repository's row by adding a fragment such as `#repo=ParkviewLab/luxprax` to the dashboard's address: on first load and on every later change of the fragment, the page switches to the Detail tab, scrolls that row into view and marks it with a teal rule in both tables, without a reload. The mark persists across later gathers until another row is chosen, matching is case-insensitive, and a fragment naming no repository marks nothing. The architecture document was also updated to name the new script and its tests.
+
+### Features
+
+- Choose a repository's row by the address's fragment (#16)
+
+### Docs
+
+- Name the chosen-row script and its tests (#17)
+
 ## [v0.2.0] - 2026-11-29
 
 ### Highlights
